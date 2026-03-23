@@ -1,241 +1,241 @@
-# Projeto 3 - Análise de Impacto da IA em Empregos (2030)
+# Project 3 - AI Impact on Jobs Analysis (2030)
 
-## 📋 Descrição do Projeto
+## 📋 Project Description
 
-Este projeto realiza uma análise de regressão linear múltipla (OLS) para prever salários médios com base em características profissionais, exposição à IA, probabilidade de automação e perfil de habilidades, utilizando o dataset "AI Impact on Jobs 2030".
+This project performs multiple linear regression analysis (OLS) to predict average salaries based on professional characteristics, AI exposure, automation probability, and skill profile, using the "AI Impact on Jobs 2030" dataset.
 
-## 🎯 Objetivo
+## 🎯 Objective
 
-Prever o salário médio (`Average_Salary`) a partir de características como experiência, escolaridade, exposição à IA, crescimento tecnológico, probabilidade de automação e perfil de habilidades, investigando quais fatores estão associados a salários maiores e como a automação/IA se relaciona com remuneração.
+To predict average salary (`Average_Salary`) from characteristics such as experience, education, AI exposure, technological growth, automation probability, and skill profile, investigating which factors are associated with higher salaries and how automation/AI relates to compensation.
 
 ## 📊 Dataset
 
-**Fonte**: [AI Impact on Jobs 2030 - Kaggle](https://www.kaggle.com/datasets/khushikyad001/ai-impact-on-jobs-2030)
+**Source**: [AI Impact on Jobs 2030 - Kaggle](https://www.kaggle.com/datasets/khushikyad001/ai-impact-on-jobs-2030)
 
-O dataset contém **3.000 registros** com as seguintes variáveis:
+The dataset contains **3,000 records** with the following variables:
 
-### Variáveis Independentes (Features)
+### Independent Variables (Features)
 
-**Características Profissionais:**
-- **Job_Title**: Título do cargo
-- **Years_Experience**: Anos de experiência
-- **Education_Level**: Nível de escolaridade (High School, Bachelor's, Master's, PhD)
+**Professional Characteristics:**
+- **Job_Title**: Job title
+- **Years_Experience**: Years of experience
+- **Education_Level**: Education level (High School, Bachelor's, Master's, PhD)
 
-**Fatores de IA e Tecnologia:**
-- **AI_Exposure_Index**: Índice de exposição à IA (0-1)
-- **Tech_Growth_Factor**: Fator de crescimento tecnológico
-- **Automation_Probability_2030**: Probabilidade de automação até 2030 (0-1)
-- **Risk_Category**: Categoria de risco (Low, Medium, High)
+**AI and Technology Factors:**
+- **AI_Exposure_Index**: AI exposure index (0-1)
+- **Tech_Growth_Factor**: Technology growth factor
+- **Automation_Probability_2030**: Automation probability until 2030 (0-1)
+- **Risk_Category**: Risk category (Low, Medium, High)
 
-**Perfil de Habilidades:**
-- **Skill_1 a Skill_10**: 10 habilidades diferentes (valores 0-1)
+**Skill Profile:**
+- **Skill_1 to Skill_10**: 10 different skills (values 0-1)
 
-### Variável Dependente (Target)
-- **Average_Salary**: Salário médio (transformado para log_salary)
+### Dependent Variable (Target)
+- **Average_Salary**: Average salary (transformed to log_salary)
 
-## 🔧 Tecnologias Utilizadas
+## 🔧 Technologies Used
 
 - **Python 3.x**
-- **Pandas**: Manipulação e análise de dados
-- **NumPy**: Computação numérica
-- **Matplotlib & Seaborn**: Visualização de dados
-- **Scikit-learn**: Divisão de dados e métricas
-- **Statsmodels**: Regressão OLS e diagnósticos estatísticos
-- **SciPy**: Testes estatísticos
+- **Pandas**: Data manipulation and analysis
+- **NumPy**: Numeric computing
+- **Matplotlib & Seaborn**: Data visualization
+- **Scikit-learn**: Data split and metrics
+- **Statsmodels**: OLS regression and statistical diagnostics
+- **SciPy**: Statistical tests
 
-## 📁 Estrutura do Projeto
+## 📁 Project Structure
 
 ```
-Modelos_estatisticos - projeto_3/
+Statistical_Models - project_3/
 │
 ├── datasets/
-│   └── AI_Impact_on_Jobs_2030.csv    # Dataset original
+│   └── AI_Impact_on_Jobs_2030.csv    # Original dataset
 │
-├── Mod_estatisticos.ipynb            # Notebook principal
+├── Stat_Models.ipynb            # Main notebook
 │
-└── README.md                         # Este arquivo
+└── README.md                         # This file
 ```
 
-## 🚀 Como Executar
+## 🚀 How to Run
 
-### Pré-requisitos
+### Prerequisites
 
 ```bash
 pip install pandas numpy matplotlib seaborn scikit-learn statsmodels scipy jupyter
 ```
 
-### Executando o Notebook
+### Running the Notebook
 
-1. Clone o repositório ou baixe os arquivos
-2. Certifique-se de que o arquivo CSV está na pasta `datasets/`
-3. Abra o Jupyter Notebook:
+1. Clone the repository or download the files
+2. Ensure the CSV file is in the `datasets/` folder
+3. Open Jupyter Notebook:
    ```bash
-   jupyter notebook Mod_estatisticos.ipynb
+   jupyter notebook Stat_Models.ipynb
    ```
-4. Execute as células sequencialmente
+4. Execute the cells sequentially
 
-## 📈 Metodologia
+## 📈 Methodology
 
-### 1. Processamento de Dados
-- Carregamento do dataset
-- Verificação de valores faltantes e tipos de dados
-- Análise de outliers (IQR)
-- Transformação logarítmica do salário para reduzir assimetria
+### 1. Data Processing
+- Dataset loading
+- Missing values and data type verification
+- Outlier analysis (IQR)
+- Logarithmic transformation of salary to reduce skewness
 
-### 2. Análise Descritiva
-- Distribuição do salário (original e log-transformado)
-- Contagens de variáveis categóricas (Education_Level, Risk_Category)
-- Estatísticas descritivas de todas as variáveis
+### 2. Descriptive Analysis
+- Salary distribution (original and log-transformed)
+- Categorical variable counts (Education_Level, Risk_Category)
+- Descriptive statistics of all variables
 
-### 3. Análise de Correlação
-- Matriz de correlação entre variáveis numéricas
-- Análise específica: Salário vs Probabilidade de Automação
-  - Correlação de Pearson
-  - Correlação de Spearman
-  - Visualização com regressão linear
+### 3. Correlation Analysis
+- Correlation matrix between numeric variables
+- Specific analysis: Salary vs Automation Probability
+  - Pearson correlation
+  - Spearman correlation
+  - Visualization with linear regression
 
-### 4. Modelagem (OLS)
-- **Variável alvo**: log_salary (log do salário médio)
-- **Variáveis independentes**:
+### 4. Modeling (OLS)
+- **Target variable**: log_salary (log of average salary)
+- **Independent variables**:
   - Years_Experience
   - AI_Exposure_Index
   - Tech_Growth_Factor
   - Automation_Probability_2030
   - Education_Level (one-hot encoding)
-  - Skill_1 a Skill_10
-- **Divisão**: 80% treino / 20% teste
+  - Skill_1 to Skill_10
+- **Split**: 80% train / 20% test
 
-### 5. Validação de Pressupostos
-- **Linearidade**: Resíduos vs valores ajustados
-- **Normalidade**: QQ-plot dos resíduos
-- **Independência**: Teste Durbin-Watson
-- **Homocedasticidade**: Teste Breusch-Pagan
-- **Multicolinearidade**: VIF (Variance Inflation Factor)
+### 5. Assumption Validation
+- **Linearity**: Residuals vs fitted values
+- **Normality**: QQ-plot of residuals
+- **Independence**: Durbin-Watson test
+- **Homoscedasticity**: Breusch-Pagan test
+- **Multicollinearity**: VIF (Variance Inflation Factor)
 
-### 6. Avaliação do Modelo
+### 6. Model Evaluation
 - RMSE (Root Mean Squared Error)
 - MAE (Mean Absolute Error)
 - R² (Coefficient of Determination)
-- Avaliação no espaço log e no salário original
+- Evaluation in log space and original salary
 
-## 📊 Resultados
+## 📊 Results
 
-### Análise de Correlação
+### Correlation Analysis
 
-**Salário vs Probabilidade de Automação:**
+**Salary vs Automation Probability:**
 - **Pearson r**: -0.013 (p = 0.464)
 - **Spearman rho**: -0.012 (p = 0.506)
 
-**Interpretação**: Não há evidência estatística de correlação entre salário e probabilidade de automação neste dataset.
+**Interpretation**: No statistical evidence of correlation between salary and automation probability in this dataset.
 
-### Modelo de Regressão OLS
+### OLS Regression Model
 
-**Desempenho no Conjunto de Treino:**
+**Training Set Performance:**
 - **R²**: 0.007
-- **R² ajustado**: 0.000
+- **Adjusted R²**: 0.000
 - **F-statistic**: 0.9586 (p = 0.503)
 
-**Desempenho no Conjunto de Teste:**
+**Test Set Performance:**
 
-| Métrica | Log-Salary | Salário Original |
+| Metric | Log-Salary | Original Salary |
 |---------|------------|------------------|
 | RMSE | 0.4406 | 35,706.40 |
 | MAE | 0.3753 | 30,810.11 |
 | R² | 0.0043 | -0.0461 |
 
-### Coeficientes Significativos
+### Significant Coefficients
 
-Apenas **Skill_10** apresentou significância estatística:
-- **Coeficiente**: 0.0616 (p = 0.048)
-- **Interpretação**: Aumento de 1 unidade em Skill_10 associado a ~6.2% de aumento no salário
+Only **Skill_10** showed statistical significance:
+- **Coefficient**: 0.0616 (p = 0.048)
+- **Interpretation**: 1-unit increase in Skill_10 associated with ~6.2% increase in salary
 
-**Observação**: Apesar da significância individual, o modelo global tem poder explicativo muito baixo.
+**Note**: Despite individual significance, the global model has very low explanatory power.
 
-### Validação de Pressupostos
+### Assumption Validation
 
 **Durbin-Watson**: 2.055
-- Interpretação: Não há evidência de autocorrelação nos resíduos
+- Interpretation: No evidence of autocorrelation in residuals
 
 **Breusch-Pagan**: p = 0.346
-- Interpretação: Não há evidência de heterocedasticidade
+- Interpretation: No evidence of heteroscedasticity
 
-**VIF**: Valores entre 1.0 e 1.5
-- Interpretação: Baixa multicolinearidade entre variáveis
+**VIF**: Values between 1.0 and 1.5
+- Interpretation: Low multicollinearity between variables
 
-## 🔍 Principais Descobertas
+## 🔍 Main Findings
 
-### 1. Baixo Poder Preditivo
-O modelo explica apenas **0.7%** da variância do salário (R² = 0.007), indicando que as variáveis disponíveis têm pouca capacidade de prever o salário neste dataset.
+### 1. Low Predictive Power
+The model explains only **0.7%** of salary variance (R² = 0.007), indicating that available variables have little ability to predict salary in this dataset.
 
-### 2. Automação e Salário
-Não foi encontrada relação significativa entre probabilidade de automação e salário médio, tanto na análise bivariada quanto no modelo multivariado.
+### 2. Automation and Salary
+No significant relationship was found between automation probability and average salary, both in bivariate analysis and multivariate model.
 
-### 3. Variáveis Não Significativas
-- Anos de experiência
-- Nível de escolaridade
-- Exposição à IA
-- Crescimento tecnológico
-- Maioria das habilidades
+### 3. Non-Significant Variables
+- Years of experience
+- Education level
+- AI exposure
+- Technology growth
+- Most skills
 
-Nenhuma dessas variáveis mostrou associação estatisticamente significativa com o salário após controlar pelas demais.
+None of these variables showed statistically significant association with salary after controlling for others.
 
-### 4. Pressupostos Atendidos
-Apesar do baixo desempenho, o modelo atende aos pressupostos da regressão linear:
-- Resíduos sem padrões sistemáticos
-- Distribuição aproximadamente normal
-- Variância constante
-- Baixa multicolinearidade
+### 4. Assumptions Met
+Despite low performance, the model meets linear regression assumptions:
+- Residuals without systematic patterns
+- Approximately normal distribution
+- Constant variance
+- Low multicollinearity
 
-## 📝 Interpretação e Limitações
+## 📝 Interpretation and Limitations
 
-### Interpretação dos Resultados
+### Results Interpretation
 
-O **R² muito baixo** e o **teste F não significativo** (p = 0.503) sugerem que:
-- As variáveis escolhidas têm pouca relação com o salário nesta base
-- O dataset pode ter sido gerado com relações fracas ou quase aleatórias
-- Outros fatores não capturados podem ser mais importantes para explicar salários
+The **very low R²** and **non-significant F test** (p = 0.503) suggest that:
+- Chosen variables have little relationship with salary in this database
+- The dataset may have been generated with weak or nearly random relationships
+- Other uncaptured factors may be more important for explaining salaries
 
-### Limitações do Modelo
+### Model Limitations
 
-1. **Poder Explicativo Limitado**: Modelo explica menos de 1% da variância
-2. **Desempenho Preditivo Baixo**: R² negativo no teste indica performance pior que prever pela média
-3. **Generalização**: Resultados específicos deste dataset podem não se aplicar a contextos reais
+1. **Limited Explanatory Power**: Model explains less than 1% of variance
+2. **Low Predictive Performance**: Negative R² in test indicates performance worse than predicting by mean
+3. **Generalization**: Results specific to this dataset may not apply to real contexts
 
-### Valor Didático
+### Educational Value
 
-Apesar do baixo desempenho, o projeto cumpre objetivos educacionais ao demonstrar:
-- Fluxo completo de análise de regressão
-- Importância da validação de pressupostos
-- Interpretação crítica de resultados
-- Reconhecimento de limitações do modelo
+Despite low performance, the project fulfills educational objectives by demonstrating:
+- Complete regression analysis workflow
+- Importance of assumption validation
+- Critical result interpretation
+- Recognition of model limitations
 
-## 🎓 Conclusões
+## 🎓 Conclusions
 
-Este projeto demonstrou a aplicação completa de regressão linear múltipla (OLS), incluindo:
-- Processamento e análise exploratória de dados
-- Análise de correlações
-- Ajuste e avaliação do modelo
-- Validação rigorosa de pressupostos estatísticos
-- Interpretação crítica dos resultados
+This project demonstrated the complete application of multiple linear regression (OLS), including:
+- Data processing and exploratory analysis
+- Correlation analysis
+- Model fitting and evaluation
+- Rigorous statistical assumption validation
+- Critical result interpretation
 
-**Principais achados**:
-- Não há evidência de relação entre probabilidade de automação e salário neste dataset
-- O modelo tem poder preditivo muito limitado (R² ≈ 0.007)
-- Pressupostos da regressão linear foram atendidos
-- Resultados destacam a importância de avaliar criticamente a qualidade e adequação dos modelos
+**Main findings**:
+- No evidence of relationship between automation probability and salary in this dataset
+- Model has very limited predictive power (R² ≈ 0.007)
+- Linear regression assumptions were met
+- Results highlight the importance of critically evaluating model quality and adequacy
 
-## 👨‍💻 Autor
+## 👨‍💻 Author
 
-Projeto desenvolvido por Lucas para fins de estudo e aprendizado.
+Project developed by Lucas for study and learning purposes.
 
-## 📚 Fonte dos Dados
+## 📚 Data Source
 
 - **Kaggle**: [AI Impact on Jobs 2030](https://www.kaggle.com/datasets/khushikyad001/ai-impact-on-jobs-2030)
 
-## 📄 Licença
+## 📄 License
 
-Este projeto é de código aberto e está disponível para fins educacionais.
+This project is open source and available for educational purposes.
 
 ---
 
-**Nota**: Este projeto demonstra que nem sempre modelos estatísticos produzem resultados com alto poder preditivo. A análise crítica e o reconhecimento de limitações são parte fundamental do processo científico.
+**Note**: This project demonstrates that statistical models don't always produce results with high predictive power. Critical analysis and recognition of limitations are fundamental parts of the scientific process.
